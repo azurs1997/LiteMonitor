@@ -176,10 +176,11 @@ namespace LiteMonitor
             // 优先调用 GetFormattedText 以支持单位显示
             string text = it.GetFormattedText(false);
             
-            // ★★★ 修改：字体使用 FontItem (与标签一致)，颜色保持 ValueSafe ★★★
             // [Fix] Use GetTextColor(t) to respect Plugin Color Override
             Color valColor = it.GetTextColor(t);
-            TextRenderer.DrawText(g, text, t.FontItem, it.ValueRect,
+            float textValueSize = Math.Max(t.FontItem.Size, t.FontValue.Size - 2f);
+            Font textValueFont = UIUtils.GetFont(t.Font.Family, textValueSize, t.Font.Bold);
+            TextRenderer.DrawText(g, text, textValueFont, it.ValueRect,
                 valColor, 
                 TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
 

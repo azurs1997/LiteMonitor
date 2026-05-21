@@ -237,6 +237,12 @@ namespace LiteMonitor
                 // 驱动 DashboardService 更新
                 InfoService.Instance.Update();
 
+                if (PeripheralBatteryMonitor.Instance.ConsumeLayoutDirty())
+                {
+                    RebuildLayout();
+                    MainForm.RebuildMenus();
+                }
+
                 // [优化] 在数据更新后检查布局签名 (每秒一次)
                 // 只有当充电状态等导致样本变化时，才标记 Dirty
                 if (_cfg.HorizontalMode && _hxLayout != null)
@@ -262,7 +268,7 @@ namespace LiteMonitor
             _groups = new List<GroupLayoutInfo>();
 
             var activeItems = _cfg.MonitorItems
-                .Where(x => x.VisibleInPanel)
+                .Where(x => x.VisibleInPanel && PeripheralBatteryMonitor.Instance.ShouldDisplay(x.Key, forTaskbar: false))
                 // ★★★ 终极排序逻辑 ★★★
                 // 1. 先按 Group 分组，解决 "分裂问题" (物理聚类)
                 .GroupBy(x => x.UIGroup)
@@ -352,7 +358,8 @@ namespace LiteMonitor
 
             // 1. 筛选
             var query = _cfg.MonitorItems
-                .Where(x => forTaskbar ? x.VisibleInTaskbar : x.VisibleInPanel);
+                .Where(x => (forTaskbar ? x.VisibleInTaskbar : x.VisibleInPanel) &&
+                            PeripheralBatteryMonitor.Instance.ShouldDisplay(x.Key, forTaskbar));
 
             // 2. 排序 (优化：先按组聚类，防止新插件跑到末尾)
             bool useTaskbarSort = forTaskbar || _cfg.HorizontalFollowsTaskbar;

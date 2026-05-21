@@ -47,6 +47,8 @@ namespace LiteMonitor.src.UI.SettingsPage
             grpHardware.AddHint(LanguageManager.T("Menu.ThresholdsTips"));
             
             grpHardware.AddThreshold(this, LanguageManager.T("Menu.HardwareLoad"), "%", Config.Thresholds.Load);
+            grpHardware.AddThreshold(this, LanguageManager.T("Menu.WirelessBatteryThreshold"), "%", Config.Thresholds.BatteryWireless);
+            grpHardware.AddThreshold(this, LanguageManager.T("Menu.BluetoothBatteryThreshold"), "%", Config.Thresholds.BatteryBluetooth);
             grpHardware.AddThreshold(this, LanguageManager.T("Menu.HardwareTemp"), "°C", Config.Thresholds.Temp);
 
             AddGroupToPage(grpHardware);

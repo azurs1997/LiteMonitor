@@ -437,8 +437,6 @@ namespace LiteMonitor.src.UI.SettingsPage
             AddGroupToPage(group);
             
             // [Fix] 强制创建句柄，确保子控件在设置可见性时能找到有效的父句柄
-            if (!group.IsHandleCreated) { var _ = group.Handle; }
-
             // Initial visibility state
             foreach (var c in targetVisibles) c.Visible = chk.Checked;
         }

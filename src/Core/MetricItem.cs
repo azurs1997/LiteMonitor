@@ -1,7 +1,9 @@
 using System;
 using System.Drawing;
+using System.Globalization;
 using System.Linq; // 需要 Linq 来查询 Config
 using LiteMonitor.src.Core;
+using LiteMonitor.src.SystemServices;
 using LiteMonitor.src.SystemServices.InfoService; // [New] For Plugin Color Override
 
 namespace LiteMonitor
@@ -140,6 +142,21 @@ namespace LiteMonitor
 
                 // 2. 确定最终单位 (自动处理：用户设为Null时用默认，否则用自定义)
                 string finalUnit = MetricUtils.GetDisplayUnit(Key, defUnit, userFormat);
+
+                if (PeripheralBatteryMonitor.IsPeripheralKey(Key))
+                {
+                    if (float.TryParse(TextValue, NumberStyles.Float, CultureInfo.InvariantCulture, out float pct))
+                    {
+                        pct = Math.Clamp(pct, 0f, 100f);
+                        CachedPercent = Math.Max(0.05, Math.Min(1.0, pct / 100.0));
+                        CachedValueText = TextValue;
+                        CachedUnitText = finalUnit;
+                    }
+                    else
+                    {
+                        CachedPercent = 0.0;
+                    }
+                }
 
                 // 3. 智能拼接：如果文本里还没包含这个单位，就拼上去
                 if (!string.IsNullOrEmpty(finalUnit) && !TextValue.EndsWith(finalUnit))

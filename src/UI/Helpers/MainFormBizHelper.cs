@@ -311,8 +311,16 @@ namespace LiteMonitor.src.UI.Helpers
                 case 3: OpenTrafficHistory(); break;
                 case 4: CleanMemory(); break;
                 case 5: WebActions.OpenWebMonitor(_cfg); break;
+                case 6: ToggleAutoHide(); break;
                 case 0: default: ToggleLayoutMode(); break;
             }
+        }
+
+        private void ToggleAutoHide()
+        {
+            _cfg.AutoHide = !_cfg.AutoHide;
+            _cfg.Save();
+            AppActions.ApplyWindowAttributes(_cfg, (MainForm)_form);
         }
 
         public void OpenTaskManager()

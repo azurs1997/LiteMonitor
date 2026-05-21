@@ -1,20 +1,24 @@
 {
   "Title": "⚡️LiteMonitor",
   "Groups": {
-    "DASH": "ℹ️儀表板",
-    "CPU": "💻CPU",
-    "GPU": "🎮GPU",
-    "HOST": "🖥️主機",
-    "DISK": "💽磁碟",
-    "NET": "🌐網路",
-    "DATA": "📈流量統計",
-    "BAT": "🔋電池"
+    "DASH": "儀表板",
+    "CPU": "CPU",
+    "GPU": "GPU",
+    "HOST": "主機",
+    "DISK": "磁碟",
+    "NET": "網路",
+    "DATA": "流量統計",
+    "BAT": "電池",
+    "WL": "外設電量",
+    "BT": "藍牙電量"
   },
   "Items": {
     "DASH.HOST": "主機",
     "DASH.Time": "時間",
     "DASH.IP": "IP",
     "DASH.Uptime": "已開機",
+    "DASH.WL": "外設電量",
+    "DASH.BT": "藍牙電量",
     "BAT.Percent": "電池電量",
     "BAT.Power": "電池功耗",
     "BAT.Voltage": "電池電壓",
@@ -46,6 +50,8 @@
   },
   "Short": {
     "DASH.Uptime": " ",
+    "DASH.WL": "外設",
+    "DASH.BT": "藍牙",
     "BAT.Percent": "🔋",
     "BAT.Power": "🔋",
     "BAT.Voltage": "🔋",
@@ -96,6 +102,7 @@
     "More": "更多",
     "RestartExplorer": "重啟檔案總管",
     "RefreshIcons": "重新整理圖示",
+    "RefreshPeripheralBattery": "重新整理外設/藍牙電量",
     "CleanTemp": "清理暫存檔",
     "PreventSleep": "禁止睡眠",
     "TurnOffMonitor": "關閉螢幕",
@@ -121,6 +128,7 @@
     "ActionTaskMgr": "開啟工作管理員",
     "ActionSettings": "開啟設定面板",
     "ActionTrafficHistory": "開啟歷史流量統計",
+    "ActionToggleAutoHide": "開關靠邊隱藏",
     "WebServer": "網頁顯示",
     "WebServerPort": "網頁連接埠",
     "WebServerPassword": "訪問密碼",
@@ -196,6 +204,8 @@
     "HardwareLoad": "硬體負載",
     
     "HardwareTemp": "硬體溫度",
+    "WirelessBatteryThreshold": "外設電量",
+    "BluetoothBatteryThreshold": "藍牙電量",
 
     "NetworkDiskSpeed": "網路與磁碟速率",
     "DiskIOSpeed": "磁碟讀寫速率",

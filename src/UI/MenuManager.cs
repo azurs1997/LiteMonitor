@@ -10,6 +10,7 @@ using LiteMonitor.src.UI;
 using LiteMonitor.src.UI.Helpers;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using LiteMonitor.src.SystemServices.InfoService;
 
 namespace LiteMonitor
@@ -34,6 +35,24 @@ namespace LiteMonitor
             cleanMem.Image = Properties.Resources.CleanMem;
             cleanMem.Click += (_, __) => form.CleanMemory();
             menu.Items.Add(cleanMem);
+
+            var refreshPeripheral = new ToolStripMenuItem(LanguageManager.T("Menu.RefreshPeripheralBattery"));
+            refreshPeripheral.Image = CreateRefreshIcon();
+            refreshPeripheral.Click += async (_, __) =>
+            {
+                refreshPeripheral.Enabled = false;
+                try
+                {
+                    await PeripheralBatteryMonitor.Instance.RefreshNowAsync();
+                    ui?.RebuildLayout();
+                    form.RebuildMenus();
+                }
+                finally
+                {
+                    refreshPeripheral.Enabled = true;
+                }
+            };
+            menu.Items.Add(refreshPeripheral);
             menu.Items.Add(new ToolStripSeparator());
 
             // === 置顶 ===
@@ -650,6 +669,23 @@ namespace LiteMonitor
             menu.Items.Add(itemExit);
 
             return menu;
+        }
+
+        private static Image CreateRefreshIcon()
+        {
+            var bmp = new Bitmap(16, 16);
+            using (var g = Graphics.FromImage(bmp))
+            using (var pen = new Pen(Color.FromArgb(0, 120, 215), 2f))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                pen.StartCap = System.Drawing.Drawing2D.LineCap.Round;
+                pen.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+                g.DrawArc(pen, 3, 3, 10, 10, 35, 285);
+                g.DrawLine(pen, 12, 3, 12, 7);
+                g.DrawLine(pen, 12, 3, 8, 3);
+            }
+
+            return bmp;
         }
     }
 }

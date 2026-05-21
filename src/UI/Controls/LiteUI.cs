@@ -287,6 +287,7 @@ namespace LiteMonitor.src.UI.Controls
     public class LiteUnderlineInput : Panel
     {
         public TextBox Inner;
+        private string _placeholder = "";
         private Label _lblUnit;   // 单位 (右侧)
         private Label _lblLabel;  // 标签 (左侧)
 
@@ -298,11 +299,15 @@ namespace LiteMonitor.src.UI.Controls
         {
             set
             {
-                if (Inner != null && !Inner.IsDisposed)
-                {
-                    SendMessage(Inner.Handle, EM_SETCUEBANNER, 0, value);
-                }
+                _placeholder = value ?? "";
+                ApplyPlaceholder();
             }
+        }
+
+        private void ApplyPlaceholder()
+        {
+            if (Inner == null || Inner.IsDisposed || !Inner.IsHandleCreated) return;
+            SendMessage(Inner.Handle, EM_SETCUEBANNER, 0, _placeholder);
         }
 
         public LiteUnderlineInput(string text, string unit = "", string labelPrefix = "", int width = 160, Color? fontColor = null, HorizontalAlignment align = HorizontalAlignment.Left) 
@@ -323,6 +328,7 @@ namespace LiteMonitor.src.UI.Controls
                 ForeColor = fontColor ?? UIColors.TextSub,
                 TextAlign = align 
             };
+            Inner.HandleCreated += (s, e) => ApplyPlaceholder();
             // this.Controls.Add(Inner); // Moved to end to ensure correct Dock order (Inner should be last Docked => Front of Z-Order)
 
             // 2. 添加单位 (Dock Right, 浮在右边)

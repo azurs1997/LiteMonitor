@@ -243,6 +243,28 @@ namespace LiteMonitor
 
                 if (_key == "MEM.Load" || _key == "MOBO.Temp" || _key == "DISK.Temp" || _key == "CASE.Fan"|| _key == "FPS") 
                     CachedUIGroup = "HOST"; 
+                else if (_key.Equals("DASH.WL", StringComparison.OrdinalIgnoreCase))
+                {
+                    CachedUIGroup = "WL";
+                }
+                else if (_key.Equals("DASH.BT", StringComparison.OrdinalIgnoreCase))
+                {
+                    CachedUIGroup = "BT";
+                }
+                else if (_key.StartsWith("DASH.WL_", StringComparison.OrdinalIgnoreCase))
+                {
+                    CachedUIGroup = "WL";
+                    string sub = _key.Substring(5);
+                    CachedDashColorKey = UIUtils.Intern(sub + ".Color");
+                    CachedDashUnitKey = UIUtils.Intern(sub + ".Unit");
+                }
+                else if (_key.StartsWith("DASH.BT_", StringComparison.OrdinalIgnoreCase))
+                {
+                    CachedUIGroup = "BT";
+                    string sub = _key.Substring(5);
+                    CachedDashColorKey = UIUtils.Intern(sub + ".Color");
+                    CachedDashUnitKey = UIUtils.Intern(sub + ".Unit");
+                }
                 else if (_key.StartsWith("DASH."))
                 {
                     CachedUIGroup = "DASH";
@@ -311,6 +333,26 @@ namespace LiteMonitor
                     return "HOST"; 
                 } 
                 
+                if (Key.StartsWith("DASH.WL_", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "WL";
+                }
+
+                if (Key.Equals("DASH.WL", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "WL";
+                }
+
+                if (Key.StartsWith("DASH.BT_", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "BT";
+                }
+
+                if (Key.Equals("DASH.BT", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "BT";
+                }
+
                 if (Key.StartsWith("DASH."))
                 {
                     return "DASH";
@@ -330,6 +372,8 @@ namespace LiteMonitor
         public ValueRange NetDownMB { get; set; } = new ValueRange { Warn = 2, Crit = 8 };
         public ValueRange DataUpMB { get; set; } = new ValueRange { Warn = 512, Crit = 1024 };
         public ValueRange DataDownMB { get; set; } = new ValueRange { Warn = 2048, Crit = 5096 };
+        public ValueRange BatteryWireless { get; set; } = new ValueRange { Warn = 40, Crit = 20 };
+        public ValueRange BatteryBluetooth { get; set; } = new ValueRange { Warn = 40, Crit = 20 };
     }
 
     public class ValueRange

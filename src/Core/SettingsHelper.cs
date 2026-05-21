@@ -195,6 +195,12 @@ namespace LiteMonitor
                 new MonitorItemConfig { Key = "BAT.Voltage", SortIndex = 503, VisibleInPanel = false },
                 new MonitorItemConfig { Key = "BAT.Current", SortIndex = 504, VisibleInPanel = false },
 
+                // [5xx] PERIPHERAL BATTERY GROUP SWITCHES
+                // These rows are fixed settings entries. Concrete devices are added dynamically
+                // and only render while online.
+                new MonitorItemConfig { Key = "DASH.WL", SortIndex = 540, TaskbarSortIndex = 540, VisibleInPanel = true, VisibleInTaskbar = false },
+                new MonitorItemConfig { Key = "DASH.BT", SortIndex = 560, TaskbarSortIndex = 560, VisibleInPanel = true, VisibleInTaskbar = false },
+
                 // [6xx] DISK IO
                 new MonitorItemConfig { Key = "DISK.Read", SortIndex = 601, VisibleInPanel = true },
                 new MonitorItemConfig { Key = "DISK.Write",SortIndex = 602, VisibleInPanel = true },

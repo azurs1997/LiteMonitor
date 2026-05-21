@@ -21,6 +21,7 @@ namespace LiteMonitor
         private readonly MainFormBizHelper _bizHelper;
         private readonly int _wmTaskbarCreated;
         private const int WM_DISPLAYCHANGE = 0x007E;
+        private const int WM_CONTEXTMENU = 0x007B;
         private CancellationTokenSource _displayChangeCts;
 
         private Point _dragOffset;
@@ -138,6 +139,7 @@ namespace LiteMonitor
             src.Plugins.PluginManager.Instance.LoadPlugins(Path.Combine(AppContext.BaseDirectory, "resources", "plugins"));
             src.Plugins.PluginManager.Instance.Start();
             _ui = new UIController(_cfg, this);
+            PeripheralBatteryMonitor.Instance.Start(_cfg);
             new src.WebServer.LiteWebServer(_cfg);
 
             // 5. 设置背景色 (这是关键！解耦时漏掉了这行，导致背景是系统默认色而非透明或皮肤色)
@@ -238,6 +240,12 @@ namespace LiteMonitor
 
         protected override void WndProc(ref Message m)
         {
+            if (m.Msg == WM_CONTEXTMENU)
+            {
+                ShowContextMenuFromMessage(m);
+                return;
+            }
+
             if (m.Msg == _wmTaskbarCreated && _wmTaskbarCreated != 0)
             {
                 // [Fix] Explorer 重启后，子窗口 TaskbarForm 会被销毁或失效。
@@ -276,6 +284,29 @@ namespace LiteMonitor
             }
 
             base.WndProc(ref m);
+        }
+
+        private void ShowContextMenuFromMessage(Message m)
+        {
+            var screenPoint = Cursor.Position;
+            long raw = m.LParam.ToInt64();
+
+            if (raw != -1)
+            {
+                int x = (short)(raw & 0xFFFF);
+                int y = (short)((raw >> 16) & 0xFFFF);
+                screenPoint = new Point(x, y);
+            }
+
+            if (!Bounds.Contains(screenPoint))
+            {
+                screenPoint = Cursor.Position;
+            }
+
+            if (ContextMenuStrip == null) return;
+
+            MainFormWinHelper.ActivateWindow(Handle);
+            ContextMenuStrip.Show(screenPoint);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -350,6 +381,7 @@ namespace LiteMonitor
             TrafficLogger.Save(); 
             HardwareHistoryLogger.Save();
             src.WebServer.LiteWebServer.Instance?.Stop();
+            PeripheralBatteryMonitor.Instance.Stop();
             
             base.OnFormClosed(e);
             
